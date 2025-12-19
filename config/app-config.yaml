@@ -1,9 +1,12 @@
 # Production Application Configuration
 # Development features available as optional configuration
+# Experimental features available behind feature flags
 application:
   name: DevOpsSimulator
   version: 1.0.0
   environment: production
+  # EXPERIMENTAL: experimental_mode (disabled by default)
+  # experimental_mode: false
   
 server:
   host: 0.0.0.0
@@ -11,6 +14,8 @@ server:
   ssl_enabled: true
   # Development option: hot_reload (disabled in production)
   hot_reload: false
+  # EXPERIMENTAL: multi_port feature (commented out)
+  # multi_port: [9000, 9001, 9002]
   
 logging:
   level: INFO
@@ -18,11 +23,15 @@ logging:
   output: /var/log/app.log
   # Development option: show_stack_trace (disabled in production)
   show_stack_trace: false
+  # EXPERIMENTAL: ai_analysis (disabled by default)
+  # ai_analysis: disabled
   
 database:
   host: prod-db.example.com
   port: 5432
   name: devops_prod
+  # EXPERIMENTAL: distributed mode (commented out)
+  # distributed: false
   
 features:
   auto_scaling: true
@@ -30,6 +39,23 @@ features:
   backup_enabled: true
   # Development option: experimental_features (disabled in production)
   experimental_features: false
+  # EXPERIMENTAL: chaos_engineering (disabled by default)
+  # chaos_engineering: false
+  
+# EXPERIMENTAL: AI Features (behind feature flag)
+# Uncomment and enable only in testing environments
+# ai_features:
+#   predictive_scaling: false
+#   anomaly_detection: false
+#   auto_optimization: false
+#   model_version: "v2.1.0"
+  
+# EXPERIMENTAL: Multi-cloud support (commented out)
+# cloud_providers:
+#   - aws
+#   - azure
+#   - gcp
+#   - digitalocean
   
 # Development Configuration (Optional)
 # To use development settings, set environment: development
@@ -42,3 +68,9 @@ notifications:
   slack_webhook: ""
   discord_webhook: ""
   email_alerts: true
+
+# EXPERIMENTAL: Enhanced security features (commented out)
+# security:
+#   zero_trust: false
+#   encryption: AES-256
+#   audit_logging: standard

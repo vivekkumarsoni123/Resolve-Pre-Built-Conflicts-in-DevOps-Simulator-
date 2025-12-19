@@ -50,8 +50,27 @@ DevOps Simulator follows a microservices architecture designed for high availabi
 - **Production**: SSL/TLS encryption, Database connection encryption, Regular security audits
 - **Development**: SSL/TLS disabled for local development, Database credentials in plain text (dev only), CORS enabled for all origins, Debug endpoints exposed
 
-## Experimental Features
-⚠️ **Warning**: The following features are experimental and available in development mode:
-- Multi-cloud deployment
-- AI-powered log analysis
-- Automatic rollback on anomaly detection
+## Experimental Features (Behind Feature Flags)
+⚠️ **Warning**: The following features are experimental and disabled by default. Enable only in testing environments:
+
+### Experimental AI/ML Pipeline
+- **Framework**: TensorFlow, PyTorch, Scikit-learn (disabled)
+- **Models**: 
+  - Anomaly detection (LSTM neural network) (disabled)
+  - Load prediction (XGBoost) (disabled)
+  - Auto-scaling optimizer (Reinforcement Learning) (disabled)
+- **Status**: Commented out, not active in production
+
+### Experimental Multi-Cloud Orchestration
+- **Supported Clouds**: AWS, Azure, GCP, DigitalOcean (disabled)
+- **Orchestrator**: Kubernetes with custom CRDs (disabled)
+- **Load Balancing**: Global anycast with GeoDNS (disabled)
+- **Status**: Commented out, not active in production
+
+### Experimental Advanced Monitoring
+- **Metrics**: Prometheus + Thanos (long-term storage) (disabled)
+- **Logs**: ELK Stack + AI log analysis (disabled)
+- **Status**: Commented out, not active in production
+
+To enable experimental features, set `ENABLE_EXPERIMENTAL=true` and carefully review the code paths.
+**These features are untested and should not be used in production environments.**
