@@ -1,4 +1,5 @@
 # Production Application Configuration
+# Development features available as optional configuration
 application:
   name: DevOpsSimulator
   version: 1.0.0
@@ -8,11 +9,15 @@ server:
   host: 0.0.0.0
   port: 8080
   ssl_enabled: true
+  # Development option: hot_reload (disabled in production)
+  hot_reload: false
   
 logging:
   level: INFO
   format: json
   output: /var/log/app.log
+  # Development option: show_stack_trace (disabled in production)
+  show_stack_trace: false
   
 database:
   host: prod-db.example.com
@@ -23,3 +28,17 @@ features:
   auto_scaling: true
   load_balancer: enabled
   backup_enabled: true
+  # Development option: experimental_features (disabled in production)
+  experimental_features: false
+  
+# Development Configuration (Optional)
+# To use development settings, set environment: development
+development:
+  mock_external_apis: false
+  debug_mode: false
+  cors_enabled: false
+  
+notifications:
+  slack_webhook: ""
+  discord_webhook: ""
+  email_alerts: true
